@@ -1,0 +1,556 @@
+{
+  "info": {
+    "name": "StreamSphere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:18443/api/v1"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    },
+    {
+      "key": "contentId",
+      "value": "beyond-the-rift"
+    },
+    {
+      "key": "deviceId",
+      "value": "00000000-0000-4000-8000-000000000014"
+    },
+    {
+      "key": "resourceId",
+      "value": ""
+    },
+    {
+      "key": "ticket",
+      "value": ""
+    },
+    {
+      "key": "sessionId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Register a viewer",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Assessment Viewer\",\n  \"email\": \"assessment@streamsphere.test\",\n  \"password\": \"{{demoPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"viewer@streamsphere.test\",\n  \"password\": \"{{demoPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Rotate session cookies",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "header": []
+      }
+    },
+    {
+      "name": "Revoke the refresh family",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "header": []
+      }
+    },
+    {
+      "name": "Read own profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/me",
+        "header": []
+      }
+    },
+    {
+      "name": "Update display name",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/me",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Assessment Viewer\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Browse published content",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/catalog",
+        "header": []
+      }
+    },
+    {
+      "name": "List categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/categories",
+        "header": []
+      }
+    },
+    {
+      "name": "Get published content",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/catalog/{{contentId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "List catalog drafts and titles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/catalog",
+        "header": []
+      }
+    },
+    {
+      "name": "Save title and metadata",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/admin/catalog/{{contentId}}",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Synthetic Coast\",\n  \"description\": \"An original synthetic streaming title.\",\n  \"genre\": \"Adventure\",\n  \"kind\": \"Movie\",\n  \"year\": 2026,\n  \"art\": \"wild\",\n  \"published\": false,\n  \"premium\": true,\n  \"metadata\": {\n    \"credits\": \"StreamSphere demo\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Read playlists, progress, and watch history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/library",
+        "header": []
+      }
+    },
+    {
+      "name": "Create playlist",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/playlists",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Weekend picks\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Delete owned playlist",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/playlists/{{resourceId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Add published item to owned playlist",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/playlists/{{resourceId}}/items/{{contentId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Remove item from owned playlist",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/playlists/{{resourceId}}/items/{{contentId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "List personal notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications",
+        "header": []
+      }
+    },
+    {
+      "name": "Mark notification read",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/notifications/{{resourceId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "List registered devices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/devices",
+        "header": []
+      }
+    },
+    {
+      "name": "Remove device and revoke associated sessions",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/devices/{{resourceId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Issue one-use playback ticket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const value = pm.response.json().data;",
+              "if (value) { pm.collectionVariables.set('ticket', value.ticket); pm.collectionVariables.set('sessionId',value.sessionId); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/playback",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contentId\": \"beyond-the-rift\",\n  \"deviceId\": \"{{deviceId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Redeem playback ticket for a stream cookie",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/playback/redeem",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ticket\": \"{{ticket}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Read protected video or byte range",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/playback/{{sessionId}}/stream",
+        "header": [
+          {
+            "key": "Range",
+            "value": "bytes=0-1023"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Synchronize playback position with a unique event ID",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/playback/{{sessionId}}/progress",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{$guid}}\",\n  \"seconds\": 3,\n  \"duration\": 12\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Revoke own playback session",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/playback/{{sessionId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "List sandbox plans",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/plans",
+        "header": []
+      }
+    },
+    {
+      "name": "Read own subscription",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/subscription",
+        "header": []
+      }
+    },
+    {
+      "name": "Apply sandbox plan with an idempotency key",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/subscription",
+        "header": [
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"planId\": \"essential\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Cancel subscription immediately",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/subscription",
+        "header": []
+      }
+    },
+    {
+      "name": "List subscriptions for support",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/support/subscriptions",
+        "header": []
+      }
+    },
+    {
+      "name": "Expire or cancel subscription",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/support/subscriptions/{{resourceId}}",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"expired\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Apply signed synthetic payment event",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/integrations/payment/webhook",
+        "header": [
+          {
+            "key": "X-Webhook-Time",
+            "value": ""
+          },
+          {
+            "key": "X-Webhook-Signature",
+            "value": ""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{$guid}}\",\n  \"userId\": \"{{resourceId}}\",\n  \"planId\": \"studio\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List media assets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/media/assets",
+        "header": []
+      }
+    },
+    {
+      "name": "Read generated public thumbnail",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/media/assets/{{resourceId}}/thumbnail",
+        "header": []
+      }
+    },
+    {
+      "name": "Accept an MP4 and create a durable processing job",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/media/uploads/{{contentId}}",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List processing jobs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/media/jobs",
+        "header": []
+      }
+    },
+    {
+      "name": "Requeue a failed processing job",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/media/jobs/{{resourceId}}/retry",
+        "header": []
+      }
+    },
+    {
+      "name": "Rank available titles for the current viewer",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/recommendations",
+        "header": []
+      }
+    },
+    {
+      "name": "Read measured platform and viewing metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/analytics",
+        "header": []
+      }
+    },
+    {
+      "name": "List accounts and assigned roles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/users",
+        "header": []
+      }
+    },
+    {
+      "name": "Set account role",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/admin/users/{{resourceId}}/role",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"media\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List local incident drill scenarios and records",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/incidents",
+        "header": []
+      }
+    },
+    {
+      "name": "Record an incident drill",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/admin/incidents",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scenario\": \"entitlement-mismatch\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Resolve a drill with recovery notes",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/admin/incidents/{{resourceId}}",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"notes\": \"Renewed subscription and verified a new session.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

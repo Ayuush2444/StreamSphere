@@ -1,0 +1,120 @@
+import { expect,test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+
+async function capture(page:Page,section:string,file:string) {
+  if(process.env.CAPTURE_EVIDENCE!=='1') return;
+  const directory=join('evidence',section);
+  await mkdir(directory,{recursive:true});
+  await page.screenshot({path:join(directory,file+'.png'),fullPage:true,animations:'disabled'});
+}
+async function signIn(page:Page,role:string) {
+  if(!process.env.DEMO_PASSWORD) throw new Error('Load the project .env before running browser tests.');
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(role+'@streamsphere.test');
+  await page.getByLabel('Password').fill(process.env.DEMO_PASSWORD);
+  await page.getByRole('button',{name:'Sign in',exact:true}).click();
+  await expect(page.getByRole('link',{name:'Account',exact:true})).toBeVisible();
+}
+test('landing, catalog filtering, responsive navigation, and auth screen validation',async({page})=>{
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Beyond the Rift',level:1})).toBeVisible();
+  await capture(page,'01','landing-desktop');
+  await page.getByRole('button',{name:'Feature Silent Current'}).click();
+  await expect(page.getByRole('heading',{name:'Silent Current',level:1})).toBeVisible();
+  await page.getByRole('link',{name:'Browse',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Browse',exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:/Wild Territory/})).toBeVisible();
+  await capture(page,'01','catalog-desktop');
+  await page.getByRole('searchbox',{name:'Search titles'}).fill('Silent');
+  await page.getByRole('button',{name:'Apply'}).click();
+  await expect(page.getByRole('link',{name:/Silent Current/})).toBeVisible();
+  await expect(page.getByRole('link',{name:/Wild Territory/})).toHaveCount(0);
+  await capture(page,'01','search-results');
+  await page.goto('/login');
+  await capture(page,'01','sign-in');
+  await page.getByRole('link',{name:/Create an account/}).click();
+  await expect(page.getByRole('heading',{name:'Create your account'})).toBeVisible();
+  await capture(page,'01','registration');
+  await page.getByRole('button',{name:'Create account'}).click();
+  await expect(page.getByRole('alert').filter({hasText:'Enter a valid email address.'})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Beyond the Rift',level:1})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await capture(page,'01','landing-mobile');
+});
+test('viewer watches a protected sample and reaches library and plans',async({page})=>{
+  await signIn(page,'viewer');
+  await expect(page.getByRole('heading',{name:'Trending now'})).toBeVisible();
+  await capture(page,'01','viewer-home');
+  await page.getByRole('link',{name:'More info'}).click();
+  await expect(page.getByRole('heading',{name:'Beyond the Rift'})).toBeVisible();
+  await capture(page,'01','title-details');
+  await page.getByRole('button',{name:/Watch now/}).click();
+  await page.getByRole('button',{name:'Start protected playback'}).click();
+  const video=page.locator('video');
+  await expect(video).toBeVisible();
+  await expect.poll(()=>video.evaluate(element=>Number.isFinite(element.duration)&&element.duration>0)).toBe(true);
+  await video.evaluate(async element=>{element.muted=true;await element.play();});
+  await expect.poll(()=>video.evaluate(element=>element.currentTime)).toBeGreaterThan(0.5);
+  const progress=page.waitForResponse(response=>response.url().endsWith('/progress')&&response.status()===204);
+  await video.evaluate(element=>element.pause());
+  await progress;
+  await capture(page,'07','protected-playback');
+  await page.getByRole('button',{name:'End session'}).click();
+  await expect(video).toHaveCount(0);
+  await page.getByRole('link',{name:'My Library'}).click();
+  await expect(page.getByRole('heading',{name:'Watchlist'})).toBeVisible();
+  await capture(page,'01','playlists');
+  await page.getByRole('button',{name:'History',exact:true}).click();
+  await expect(page.getByRole('link',{name:'Beyond the Rift'})).toBeVisible();
+  await page.goto('/plans');
+  await expect(page.getByRole('heading',{name:'Find your plan'})).toBeVisible();
+  await capture(page,'01','subscription-plans');
+  await page.goto('/studio');
+  await expect(page.getByText('This role has no access to the requested module.')).toBeVisible();
+  await capture(page,'04','viewer-studio-denial');
+});
+test('operator screens display live records and Swagger serves its interface',async({page})=>{
+  await signIn(page,'admin');
+  await page.goto('/studio/catalog');
+  await expect(page.getByRole('heading',{name:'Catalog management'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Save title'})).toBeVisible();
+  await capture(page,'01','studio-catalog');
+  await page.getByRole('link',{name:'Media & processing'}).click();
+  await expect(page.getByRole('button',{name:'Upload source'})).toBeVisible();
+  await capture(page,'05','processing-console');
+  await page.getByRole('link',{name:'Subscription support'}).click();
+  await expect(page.getByText('viewer@streamsphere.test')).toBeVisible();
+  await capture(page,'08','subscription-support');
+  await page.getByRole('link',{name:'Viewing analytics'}).click();
+  await expect(page.getByText('Active subscriptions')).toBeVisible();
+  await capture(page,'06','viewing-analytics');
+  await page.getByRole('link',{name:'Incident drills'}).click();
+  await expect(page.getByRole('button',{name:'Open drill record'})).toBeVisible();
+  await page.getByLabel('Scenario').selectOption('entitlement-mismatch');
+  await page.getByRole('button',{name:'Open drill record'}).click();
+  const openDrill=page.locator('article').filter({has:page.getByRole('heading',{name:'entitlement mismatch · open'})}).first();
+  await expect(openDrill).toBeVisible();
+  await openDrill.getByLabel('Recovery notes').fill('Local browser drill recorded. The capstone integration test verifies the expired grant.');
+  await openDrill.getByRole('button',{name:'Resolve drill'}).click();
+  await expect(page.getByRole('heading',{name:'entitlement mismatch · resolved'}).first()).toBeVisible();
+  await capture(page,'15','incident-dashboard');
+  await page.goto('/api/docs/');
+  await expect(page.getByRole('heading',{name:/StreamSphere API/})).toBeVisible();
+  await capture(page,'13','swagger');
+});
+
+test('Prometheus can scrape the Express metrics target',async({page,request})=>{
+  const monitoring=process.env.STREAMSPHERE_MONITORING_URL??'http://127.0.0.1:9094';
+  await expect.poll(async()=>{
+    const reply=await request.get(monitoring+'/api/v1/query',{params:{query:'up{job="streamsphere-api"}'}});
+    if(!reply.ok())return null;
+    return (await reply.json()).data.result[0]?.value[1]??null;
+  }).toBe('1');
+  await page.goto(monitoring+'/targets');
+  await expect(page.getByText('streamsphere-api',{exact:true}).first()).toBeVisible();
+  await capture(page,'14','prometheus-target');
+});

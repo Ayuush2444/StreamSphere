@@ -1,0 +1,39 @@
+name: StreamSphere quality gates
+on: workflow_dispatch
+jobs:
+  browser-api-media:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      QUIET_LOGS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci
+      - run: npm run test:core && npm run test --workspace @streamsphere/web
+      - run: pip install -r processing-service/requirements.txt && pytest processing-service
+      - run: |
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          echo "APP_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "DEMO_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+      - run: docker compose up -d --build --wait
+      - run: npm run test:api
+        env:
+          DATABASE_URL: postgres://streamsphere:${{ env.POSTGRES_PASSWORD }}@127.0.0.1:55414/streamsphere
+          PROCESSING_URL: http://127.0.0.1:8044
+      - run: npx playwright install --with-deps chromium && npm run test:e2e
+      - run: docker compose logs --no-color
+        if: failure()
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm audit --audit-level=high

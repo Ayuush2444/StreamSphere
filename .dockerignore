@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/.next
+.venv
+.tools
+.env
+logs
+uploads
+reports
+test-results
+config
+

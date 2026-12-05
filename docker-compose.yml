@@ -1,0 +1,131 @@
+name: streamsphere-local
+x-node: &node
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  environment: &node-env
+    DATABASE_URL: postgres://streamsphere:${POSTGRES_PASSWORD:?Run setup.ps1}@postgres:5432/streamsphere
+    REDIS_URL: redis://redis:6379
+    PROCESSING_URL: http://processing:8000
+    APP_SECRET: ${APP_SECRET:?Run setup.ps1}
+    DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    MEDIA_ROOT: /media
+    MAIL_ROOT: /mail
+    HOST: 0.0.0.0
+    SECURE_COOKIES: "1"
+  volumes:
+    - ./media-storage:/media
+    - ./logs/mail:/mail
+  init: true
+  restart: on-failure
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: streamsphere
+      POSTGRES_DB: streamsphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run setup.ps1}
+    volumes:
+      - ./config/runtime/postgres:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:55414:5432"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U streamsphere -d streamsphere"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes","--maxmemory","160mb","--maxmemory-policy","noeviction"]
+    volumes:
+      - ./config/runtime/redis:/data
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:56414:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  processing:
+    build: ./processing-service
+    environment:
+      APP_SECRET: ${APP_SECRET:?Run setup.ps1}
+      MEDIA_ROOT: /media
+    volumes:
+      - ./media-storage:/media
+    init: true
+    restart: on-failure
+    mem_limit: 1024m
+    cpus: 2
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    ports:
+      - "127.0.0.1:8044:8000"
+  api:
+    <<: *node
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:4000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  worker:
+    <<: *node
+    command: ["node","backend/worker.mjs"]
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      processing:
+        condition: service_healthy
+    mem_limit: 384m
+    cpus: 1
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 768m
+    init: true
+    restart: on-failure
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  proxy:
+    image: caddy:2-alpine
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      XDG_CONFIG_HOME: /config
+      XDG_DATA_HOME: /data
+    volumes:
+      - ./infrastructure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./config/runtime/caddy-data:/data
+      - ./config/runtime/caddy-config:/config
+    ports:
+      - "127.0.0.1:18443:443"
+    mem_limit: 160m
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./infrastructure/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./config/runtime/prometheus:/prometheus
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.retention.time=2d"]
+    ports:
+      - "127.0.0.1:9094:9090"
+    mem_limit: 256m

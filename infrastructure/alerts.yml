@@ -1,0 +1,17 @@
+groups:
+  - name: streamsphere-local
+    rules:
+      - alert: StreamSphereAPIUnavailable
+        expr: up{job="streamsphere-api"} == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: Prometheus cannot scrape the local Express API.
+      - alert: StreamSphereAPI5xx
+        expr: increase(streamsphere_http_errors_total[2m]) >= 3
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: Three or more server errors in the last two minutes.

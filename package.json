@@ -1,0 +1,1 @@
+{"name":"streamsphere","private":true,"type":"module","workspaces":["frontend","backend"],"scripts":{"test:core":"node --test tests/core.test.mjs","test:api":"node --test tests/api.test.mjs","test:e2e":"playwright test"},"devDependencies":{"@playwright/test":"^1.56.1"}}

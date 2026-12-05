@@ -1,0 +1,20 @@
+{
+    skip_install_trust
+    auto_https disable_redirects
+    admin off
+}
+https://localhost {
+    tls internal
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        X-Frame-Options DENY
+    }
+    @api path /api/*
+    handle @api {
+        reverse_proxy api:4000
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+}
