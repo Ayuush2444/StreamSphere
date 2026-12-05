@@ -1,0 +1,51 @@
+✔ catalog pagination, validation, hidden content, and server-side role permissions (485.6599ms)
+✔ refresh rotation invalidates the predecessor and revokes a replayed family (95.9438ms)
+{"scenario":"entitlement-mismatch","activeRange":206,"afterExpiry":403,"ticketAfterExpiry":403,"afterRenewal":206}
+✔ capstone: an expired subscriber cannot redeem a prior ticket or read a prior stream (406.3465ms)
+{"scenario":"playback-interruption","expiredRange":403,"recoveredRange":206,"revokedRange":403}
+✔ concurrent device limit, expired ticket, session expiry, and revocation (173.8723ms)
+✔ watch progress is synchronized and duplicate progress events are ignored (181.1861ms)
+✔ playlists are scoped to their owner (129.084ms)
+✔ signed payment notifications are idempotent and reject bad signatures (10008.2246ms)
+{"scenario":"failed-transcoding","rejected":"MEDIA_REJECTED","retried":1,"replacement":"ready","duplicateJobId":"f955cdbb-a7d9-4d4d-b479-a65e896b0e8b"}
+✔ failed upload and duplicate media jobs are handled by the real queue and processor (8341.5482ms)
+{"event":"error","requestId":"d9127a22-0376-438f-81c5-99b4517c1e5f","code":"STORAGE_UNAVAILABLE","dependencyCode":"STORAGE_UNAVAILABLE"}
+{"scenario":"storage-outage","status":503,"code":"STORAGE_UNAVAILABLE","afterRestore":206}
+✔ storage outage returns a controlled error without leaking the object path (118.2183ms)
+{"scenario":"high-latency","strategy":"popularity-fallback"}
+{"scenario":"high-latency-recovery","strategy":"popularity"}
+✔ high recommendation latency uses popularity fallback and leaves a diagnostic strategy (2082.0171ms)
+{"event":"drill_opened","scenario":"entitlement-mismatch","incidentId":"f6253365-e5b1-4947-b3a2-5c50d560c850","requestId":"1e423272-a386-4051-a347-f6bc61a38294"}
+{"event":"drill_resolved","incidentId":"f6253365-e5b1-4947-b3a2-5c50d560c850","requestId":"15f08812-1641-48e5-9119-f7e8a27235eb"}
+✔ admin can record and resolve a drill; viewers cannot open the dashboard (117.3598ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22883.4699
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------------
+ℹ file               | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------------
+ℹ backend            |        |          |         | 
+ℹ  app.mjs           |  92.31 |    69.77 |   53.85 | 37 61-64 84-85
+ℹ  auth.mjs          |  88.46 |    79.17 |   81.25 | 87-95 99-101
+ℹ  cache.mjs         |  30.00 |    66.67 |   20.00 | 5-9 12-20
+ℹ  catalog.mjs       | 100.00 |    80.00 |   75.00 | 
+ℹ  db.mjs            |  60.00 |    75.00 |   85.71 | 39-66 72-73
+ℹ  errors.mjs        | 100.00 |   100.00 |  100.00 | 
+ℹ  incidents.mjs     | 100.00 |   100.00 |  100.00 | 
+ℹ  insights.mjs      |  68.29 |    90.00 |   85.71 | 26-38
+ℹ  library.mjs       |  84.38 |   100.00 |   63.64 | 44-45 50-51 56-61
+ℹ  media.mjs         | 100.00 |   100.00 |  100.00 | 
+ℹ  playback.mjs      |  97.52 |    90.63 |   93.75 | 90-92
+ℹ  security.mjs      |  94.74 |    88.89 |  100.00 | 30-31
+ℹ  storage.mjs       | 100.00 |    66.67 |  100.00 | 
+ℹ  subscriptions.mjs |  80.90 |    88.24 |   62.50 | 42-47 71 77-86
+ℹ ---------------------------------------------------------------------
+ℹ all files          |  86.80 |    83.87 |   77.60 | 
+ℹ ---------------------------------------------------------------------
+ℹ end of coverage report

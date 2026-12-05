@@ -1,0 +1,15 @@
+
+> test:core
+> node --test tests/core.test.mjs
+
+✔ password verification uses per-password salts (101.0856ms)
+✔ signed playback ticket rejects expiration, changes, and cross-purpose use (0.5691ms)
+✔ entitlement fails closed when a premium subscription expires, is revoked, or lacks the capability (0.176ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 171.0568

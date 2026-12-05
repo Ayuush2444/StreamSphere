@@ -1,0 +1,16 @@
+ version 
+---------
+       1
+       2
+(2 rows)
+
+       indexname        
+------------------------
+ active_sessions
+ catalog_browse
+ content_pkey
+ history_recency
+ playback_sessions_pkey
+ watch_history_pkey
+(6 rows)
+

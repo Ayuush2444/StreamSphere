@@ -551,6 +551,22 @@
           }
         }
       }
+    },
+    {
+      "name": "List active playback entitlements",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/entitlements",
+        "header": []
+      }
+    },
+    {
+      "name": "List roles and permission grants",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/roles",
+        "header": []
+      }
     }
   ]
 }

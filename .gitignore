@@ -16,4 +16,5 @@ config/localhost*
 config/runtime/
 .coverage
 frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
 

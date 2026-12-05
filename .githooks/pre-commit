@@ -1,0 +1,10 @@
+#!/bin/sh
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+if [ "$branch" = main ]; then
+  echo "Commit on a feature or fix branch, review it, and fast-forward main." >&2
+  exit 1
+fi
+if git diff --cached --name-only --diff-filter=ACMR | grep -Eq '(^|/)\.env$|^config/runtime/|^logs/|\.(dump|key)$'; then
+  echo "Remove generated credential, log, or dump files from the staged changes." >&2
+  exit 1
+fi

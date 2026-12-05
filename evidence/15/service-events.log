@@ -1,0 +1,184 @@
+api-1         | {"event":"listening","port":4000}
+processing-1  | INFO:     Started server process [8]
+processing-1  | INFO:     Waiting for application startup.
+api-1         | {"event":"http","requestId":"5698bcd4-6361-431f-b625-5fe0a40ba37a","method":"GET","route":"/metrics","status":200,"ms":3}
+api-1         | {"event":"http","requestId":"c789ba55-3d00-419d-9534-2e711939a65d","method":"GET","route":"/health/ready","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"7f69b49c-a8be-49dc-ae14-c33e7d4700d3","method":"GET","route":"/metrics","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"f533819c-8de0-4a10-9d5a-f921a582ec8b","method":"GET","route":"/health/ready","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"37372686-8f53-40fe-89bb-6145f9554feb","method":"GET","route":"/metrics","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"5f15a435-0d0c-4dff-9877-1fae8ce66529","method":"GET","route":"/health/ready","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"c6b349f6-fdf9-4a28-8230-0c846ae357b0","method":"GET","route":"/metrics","status":200,"ms":0}
+api-1         | {"event":"http","requestId":"c656f8b7-a3ca-4133-b4bd-e5eab374002f","method":"GET","route":"/health/ready","status":200,"ms":1}
+processing-1  | INFO:     Application startup complete.
+api-1         | {"event":"http","requestId":"2e3bdbcf-ed1e-40a3-9da1-63f9cca1d26b","method":"GET","route":"/health/ready","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"6573fa59-067f-4fa2-9be5-ef32e79fbb0f","method":"GET","route":"/metrics","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"7b329882-92d1-4855-94de-b0270cefdc3b","method":"GET","route":"/health/ready","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"a15ab9ea-daf8-4a72-8942-111492ab9c8d","method":"GET","route":"/metrics","status":200,"ms":0}
+processing-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+processing-1  | INFO:     127.0.0.1:42376 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:42418 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:34202 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:34254 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:54392 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:54438 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"9602b32e-f509-42ba-91e2-9fdce8c92203","method":"GET","route":"/health/ready","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"68a07e13-1d6d-41e8-8ea1-2e75540509b7","method":"GET","route":"/metrics","status":200,"ms":0}
+api-1         | {"event":"http","requestId":"ad2d79cf-fd96-4f84-9a82-74729b228d3e","method":"GET","route":"/health/ready","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"6acbdf47-f46f-43ce-9a12-60327f516752","method":"GET","route":"/me","status":401,"ms":2}
+processing-1  | INFO:     192.168.128.8:47974 - "POST /process HTTP/1.1" 422 Unprocessable Entity
+api-1         | {"event":"http","requestId":"f13f6d54-be49-47ea-b5ad-f9b309bf01a3","method":"POST","route":"/auth/refresh","status":401,"ms":1}
+api-1         | {"event":"http","requestId":"5b50a6cc-b244-45c1-9765-b3314ca37105","method":"GET","route":"/catalog","status":200,"ms":14}
+api-1         | {"event":"http","requestId":"127f0080-12dd-43ec-bf7d-c94bd9444624","method":"GET","route":"/me","status":401,"ms":1}
+processing-1  | INFO:     192.168.128.8:47974 - "POST /process HTTP/1.1" 422 Unprocessable Entity
+processing-1  | INFO:     127.0.0.1:38934 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.8:47974 - "POST /process HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:38984 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"705dd090-1be6-418b-8816-2880fe3bc8b9","method":"GET","route":"/catalog","status":200,"ms":4}
+processing-1  | INFO:     192.168.128.1:36160 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:48042 - "POST /recommendations HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"72b75233-b527-4e47-9547-2d6636372925","method":"POST","route":"/auth/refresh","status":401,"ms":0}
+api-1         | {"event":"http","requestId":"92b6a41c-ae49-424f-bfe6-fae8e31b00af","method":"GET","route":"/categories","status":200,"ms":6}
+api-1         | {"event":"http","requestId":"659606ab-e7ea-4237-a6e4-addddd35c089","method":"GET","route":"/catalog","status":200,"ms":3}
+api-1         | {"event":"http","requestId":"ffe7d270-e695-4d39-babc-1784779a80bb","method":"GET","route":"/me","status":401,"ms":1}
+api-1         | {"event":"http","requestId":"7d5602f4-026b-42c4-9797-da6a7e731fdb","method":"POST","route":"/auth/refresh","status":401,"ms":1}
+api-1         | {"event":"http","requestId":"45424988-78cc-49bd-9474-f6e27d9834fd","method":"GET","route":"/metrics","status":200,"ms":0}
+api-1         | {"event":"http","requestId":"67e901de-c10e-46fb-bc0a-b5b90bbe7db1","method":"GET","route":"/me","status":401,"ms":1}
+processing-1  | INFO:     127.0.0.1:42824 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:48042 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:48042 - "POST /analytics HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:42878 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:42232 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:42232 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:42232 - "POST /analytics HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:45366 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"19a661fc-fdc1-4396-a129-c51fb4a07904","method":"POST","route":"/auth/refresh","status":401,"ms":1}
+api-1         | {"event":"http","requestId":"2b8d5a8e-6b2d-4a1d-9d11-cf238d393222","method":"GET","route":"/me","status":401,"ms":1}
+processing-1  | INFO:     127.0.0.1:45406 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:39878 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"991ffb4f-df4b-4bee-b142-209b487d3925","method":"GET","route":"/catalog","status":200,"ms":4}
+processing-1  | INFO:     127.0.0.1:39952 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:54282 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"e005b2a7-8f87-4a0a-baef-d6f88c15e2a3","method":"POST","route":"/auth/refresh","status":401,"ms":1}
+api-1         | {"event":"http","requestId":"d73acae4-711e-4471-8427-3363817d5d18","method":"GET","route":"/me","status":401,"ms":0}
+processing-1  | INFO:     127.0.0.1:54348 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"a7a8a038-064d-4ed0-949a-cb5592618099","method":"GET","route":"/health/ready","status":200,"ms":1}
+processing-1  | INFO:     127.0.0.1:48464 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"bfe97d28-e342-4868-b040-274ba3a99096","method":"POST","route":"/auth/refresh","status":401,"ms":0}
+api-1         | {"event":"http","requestId":"5c4247fb-497b-41e6-94de-5c078c572eb3","method":"POST","route":"/auth/login","status":200,"ms":55}
+api-1         | {"event":"http","requestId":"49a0cb14-bfbb-4eb2-8367-a22a9eff57c8","method":"GET","route":"/me","status":200,"ms":4}
+api-1         | {"event":"http","requestId":"02fb4412-0256-45d0-b033-df257b52c054","method":"GET","route":"/catalog","status":200,"ms":3}
+api-1         | {"event":"http","requestId":"22be39a2-5557-45fb-9d5e-a2cbeede7b3a","method":"GET","route":"/me","status":200,"ms":59}
+api-1         | {"event":"http","requestId":"1b0f2114-6a18-48f9-892e-1645c26dab2c","method":"GET","route":"/library","status":200,"ms":74}
+api-1         | {"event":"http","requestId":"846bce0e-dbfa-42cd-91f6-e1f4f8112be7","method":"GET","route":"/recommendations","status":200,"ms":83}
+api-1         | {"event":"http","requestId":"5c9e4c0a-1c62-41d8-9935-6d35f649183c","method":"GET","route":"/catalog/:id","status":200,"ms":7}
+api-1         | {"event":"http","requestId":"679f4a0f-2613-4e25-8ccd-ef8103187cea","method":"GET","route":"/me","status":200,"ms":7}
+api-1         | {"event":"http","requestId":"97ce8afd-5699-4c90-9bcf-624856818d38","method":"GET","route":"/library","status":200,"ms":7}
+api-1         | {"event":"http","requestId":"1e824fe7-b7a1-4025-b1a4-512c4425ba19","method":"POST","route":"/playback","status":201,"ms":33}
+api-1         | {"event":"http","requestId":"2b5e3921-76f3-4426-8290-e90c441cfda9","method":"POST","route":"/playback/redeem","status":200,"ms":12}
+api-1         | {"event":"http","requestId":"78891fe2-fa9b-4071-9928-f49b1ad671d2","method":"GET","route":"/playback/:id/stream","status":206,"ms":17}
+api-1         | {"event":"http","requestId":"f4d9d9f0-a181-4a27-8849-c243fbe2f3b7","method":"PATCH","route":"/playback/:id/progress","status":204,"ms":16}
+api-1         | {"event":"http","requestId":"2b7d7ef4-2dad-4e16-947e-8a3e733bf63f","method":"GET","route":"/library","status":200,"ms":9}
+processing-1  | INFO:     127.0.0.1:48500 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:53726 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"6451b05c-3c38-443d-8e69-99ab59ac9201","method":"DELETE","route":"/playback/:id","status":204,"ms":17}
+processing-1  | INFO:     127.0.0.1:53776 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:37078 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"25a0a314-c0ac-47ce-a20b-a96d06254d4d","method":"PUT","route":"/playlists/:id/items/:content","status":204,"ms":9}
+processing-1  | INFO:     192.168.128.8:34864 - "POST /process HTTP/1.1" 422 Unprocessable Entity
+api-1         | {"event":"http","requestId":"e8a8a195-1e7b-4ddb-a7f9-a9181e36b4c1","method":"GET","route":"/me","status":200,"ms":3}
+processing-1  | INFO:     127.0.0.1:53094 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"421cb327-bb3c-4949-ad80-92326707870a","method":"GET","route":"/catalog/:id","status":200,"ms":3}
+processing-1  | INFO:     192.168.128.8:34864 - "POST /process HTTP/1.1" 422 Unprocessable Entity
+processing-1  | INFO:     192.168.128.8:34864 - "POST /process HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:53152 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.1:34098 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:35162 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:36254 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:36254 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:36254 - "POST /analytics HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:35210 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:57534 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:57578 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"e7eadd73-cc85-4227-8d74-0c45590b001f","method":"GET","route":"/library","status":200,"ms":14}
+processing-1  | INFO:     127.0.0.1:55080 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"a0e9adb6-9e4a-4459-8b75-d28322b59be1","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"b6ff533f-0c90-4a22-aa33-33e71826b610","method":"GET","route":"/library","status":200,"ms":5}
+processing-1  | INFO:     127.0.0.1:55124 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"ea2d5f76-1b79-4296-97d8-444fb4e8053d","method":"POST","route":"/playlists","status":201,"ms":6}
+api-1         | {"event":"http","requestId":"2f3ffce9-aaab-40a8-954f-5cbecf753874","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"e9454f5d-6df4-4781-951a-ab5baeeeafa7","method":"GET","route":"/library","status":200,"ms":3}
+api-1         | {"event":"http","requestId":"70b09da8-bf87-4324-acf1-2b6b2f399325","method":"DELETE","route":"/playlists/:id","status":204,"ms":13}
+api-1         | {"event":"http","requestId":"7e472016-6967-4f90-b3ba-cb41e6f5deea","method":"GET","route":"/me","status":200,"ms":3}
+api-1         | {"event":"http","requestId":"a7860ce2-ebd8-4fdc-807d-d36fed7d8cef","method":"GET","route":"/library","status":200,"ms":7}
+processing-1  | INFO:     127.0.0.1:39428 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"14e27586-45e0-4b11-97ac-8101cc5506c7","method":"GET","route":"/me","status":200,"ms":2}
+processing-1  | INFO:     127.0.0.1:39474 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:49118 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"5aedfafd-f252-4f7e-bb5a-8baba7e59338","method":"GET","route":"/devices","status":200,"ms":3}
+processing-1  | INFO:     127.0.0.1:49168 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"ffe9e5c2-d707-4bae-9e47-89486e489420","method":"PATCH","route":"/me","status":200,"ms":15}
+processing-1  | INFO:     127.0.0.1:39106 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:39136 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:35510 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:35554 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:39296 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:39320 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"e52d4c23-a75d-4962-a273-8b9859476467","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"0625e6fc-50ef-4b96-ac56-56299f569b92","method":"GET","route":"/devices","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"90eaf45d-02f6-4fc3-b080-a62f9bef21af","method":"GET","route":"/plans","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"443ccdb6-8913-4be8-b530-01c0a2ec62ee","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"e85711a3-49d6-4a87-80c7-431d58b0f3cd","method":"GET","route":"/subscription","status":200,"ms":4}
+api-1         | {"event":"http","requestId":"a2022a1f-3a6f-44c5-828d-7f9d982e401a","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"5f16efc1-c72a-4966-bac7-c58bb0fb5414","method":"GET","route":"/me","status":401,"ms":1}
+api-1         | {"event":"http","requestId":"dbc3488d-d2a3-44dc-92ae-dded322b03cb","method":"POST","route":"/auth/refresh","status":401,"ms":0}
+api-1         | {"event":"http","requestId":"0cffd676-05b2-4f9b-ae08-cfd198d39f33","method":"POST","route":"/auth/login","status":200,"ms":35}
+api-1         | {"event":"http","requestId":"166d6fe5-ba3b-4ec3-99b4-f835becb45d0","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"f7f743a1-cb9b-40e1-87bf-f1c4f4b0e673","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"f77058f6-5cac-4371-836a-d75b6e720cb3","method":"GET","route":"/catalog","status":200,"ms":6}
+api-1         | {"event":"http","requestId":"b6b31180-c3a9-44e8-8344-810b26497f84","method":"GET","route":"/library","status":200,"ms":4}
+api-1         | {"event":"http","requestId":"ecc800fb-32c4-4ca5-a0f7-a343751616d6","method":"GET","route":"/recommendations","status":200,"ms":9}
+processing-1  | INFO:     127.0.0.1:47954 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:47996 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:41612 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:41654 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:40428 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"e4164d8f-a0e5-476a-a12e-61d19f3a825d","method":"GET","route":"/me","status":200,"ms":2}
+processing-1  | INFO:     192.168.128.8:44272 - "POST /process HTTP/1.1" 422 Unprocessable Entity
+api-1         | {"event":"http","requestId":"da603d64-54e5-4bf2-90e4-811c6adb6008","method":"GET","route":"/admin/catalog","status":200,"ms":4}
+processing-1  | INFO:     127.0.0.1:40472 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.8:44272 - "POST /process HTTP/1.1" 422 Unprocessable Entity
+processing-1  | INFO:     127.0.0.1:42184 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.8:44272 - "POST /process HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.1:37086 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:42236 - "GET /health HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:52764 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:52764 - "POST /recommendations HTTP/1.1" 200 OK
+processing-1  | INFO:     192.168.128.6:52764 - "POST /analytics HTTP/1.1" 200 OK
+processing-1  | INFO:     127.0.0.1:41812 - "GET /health HTTP/1.1" 200 OK
+api-1         | {"event":"http","requestId":"70bb8b2a-e553-4ca5-8b7d-521d01624e11","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"4b5cf4b2-0c1a-4d74-887a-2d880a235509","method":"GET","route":"/media/assets","status":200,"ms":6}
+api-1         | {"event":"http","requestId":"f075f275-0858-4bdc-85fb-1dbe299fe327","method":"GET","route":"/media/jobs","status":200,"ms":6}
+api-1         | {"event":"http","requestId":"39dbc4e4-02cd-4f3f-8398-dbb1f08107e6","method":"GET","route":"/me","status":200,"ms":3}
+api-1         | {"event":"http","requestId":"160b10ae-40db-4838-a64a-5ecb860948f0","method":"GET","route":"/support/subscriptions","status":200,"ms":5}
+api-1         | {"event":"http","requestId":"10d0556b-4223-466d-9029-4f841a467fd0","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"f27672c9-9a78-48e0-b49f-78366d5537b2","method":"GET","route":"/admin/analytics","status":200,"ms":8}
+api-1         | {"event":"http","requestId":"8e820f30-4b8d-43ed-b4d7-4e2dba86afe6","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"68194bb9-0221-4926-9e5a-9fffbd288b39","method":"GET","route":"/admin/incidents","status":200,"ms":5}
+api-1         | {"event":"drill_opened","scenario":"entitlement-mismatch","incidentId":"968ecdea-d8dd-4ff4-b3ba-4f43bfae3056","requestId":"db369687-af2b-42fd-a677-aba5d14e6b09"}
+api-1         | {"event":"http","requestId":"db369687-af2b-42fd-a677-aba5d14e6b09","method":"POST","route":"/admin/incidents","status":201,"ms":9}
+api-1         | {"event":"http","requestId":"be964bd3-dfd9-4adb-ba7e-d297a5dde3ff","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"4ca1031f-f1e2-4304-aa2d-9a45f270a619","method":"GET","route":"/admin/incidents","status":200,"ms":5}
+api-1         | {"event":"drill_resolved","incidentId":"968ecdea-d8dd-4ff4-b3ba-4f43bfae3056","requestId":"33c0e358-d3cb-43fc-acb8-a4e4322895f7"}
+api-1         | {"event":"http","requestId":"33c0e358-d3cb-43fc-acb8-a4e4322895f7","method":"PATCH","route":"/admin/incidents/:id","status":204,"ms":6}
+api-1         | {"event":"http","requestId":"dfa07511-17d2-44bc-b668-7fb136764c54","method":"GET","route":"/me","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"cc44f105-2723-42be-893c-e12454bf8e2c","method":"GET","route":"/admin/incidents","status":200,"ms":3}
+api-1         | {"event":"http","requestId":"602b0b97-3201-410b-9f76-67d061335b62","method":"GET","route":"unmatched","status":200,"ms":1}
+api-1         | {"event":"http","requestId":"d07051dd-5a7a-41aa-b80c-74bf067b125a","method":"GET","route":"unmatched","status":200,"ms":2}
+api-1         | {"event":"http","requestId":"70df58fc-2ea2-4de4-bbca-0ff9c7f32afc","method":"GET","route":"unmatched","status":200,"ms":5}
+api-1         | {"event":"http","requestId":"f25ecae9-9f89-4fd5-a206-5423ae80a400","method":"GET","route":"unmatched","status":200,"ms":4}
+api-1         | {"event":"http","requestId":"5264f718-89d2-4f20-9c37-15194efebd1f","method":"GET","route":"unmatched","status":200,"ms":10}
+api-1         | {"event":"http","requestId":"aac89570-bed4-4568-bb72-c4e34da6fd57","method":"GET","route":"/health/ready","status":200,"ms":3}
+api-1         | {"event":"http","requestId":"bd0b785f-dcba-49d6-8e85-e5ff5fd14c88","method":"GET","route":"/metrics","status":200,"ms":0}
+worker-1      | {"event":"media_error","jobId":"2edbcba7-4916-4ed0-8c13-9c7d347fd4c3","code":"MEDIA_REJECTED","attempt":1,"failed":true}
+worker-1      | {"event":"media_error","jobId":"2edbcba7-4916-4ed0-8c13-9c7d347fd4c3","code":"MEDIA_REJECTED","attempt":1,"failed":true}
+worker-1      | {"event":"media_ready","jobId":"f955cdbb-a7d9-4d4d-b479-a65e896b0e8b"}

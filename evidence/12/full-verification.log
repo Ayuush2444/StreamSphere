@@ -1,0 +1,114 @@
+
+> test:core
+> node --test tests/core.test.mjs
+
+✔ password verification uses per-password salts (106.7507ms)
+✔ signed playback ticket rejects expiration, changes, and cross-purpose use (0.5003ms)
+✔ entitlement fails closed when a premium subscription expires, is revoked, or lacks the capability (0.1582ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.6332
+
+> test
+> vitest run
+
+
+ RUN  v4.1.12 D:/Ayush/Assessment 14/StreamSphere/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:51:58
+   Duration  2.19s (transform 102ms, setup 0ms, import 645ms, tests 128ms, environment 1.23s)
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Ayush\Assessment 14\StreamSphere
+plugins: anyio-4.16.0, cov-7.0.0
+collected 8 items
+
+processing-service\test_app.py ....{"cases": 30, "correct": 30, "elapsed_ms": 0.244}
+....
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.0-final-0 _______________
+
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+processing-service\app.py      91     15    84%   53, 58, 103, 108-121, 125-126
+---------------------------------------------------------
+TOTAL                          91     15    84%
+============================== 8 passed in 0.75s ==============================
+✔ catalog pagination, validation, hidden content, and server-side role permissions (485.6599ms)
+✔ refresh rotation invalidates the predecessor and revokes a replayed family (95.9438ms)
+{"scenario":"entitlement-mismatch","activeRange":206,"afterExpiry":403,"ticketAfterExpiry":403,"afterRenewal":206}
+✔ capstone: an expired subscriber cannot redeem a prior ticket or read a prior stream (406.3465ms)
+{"scenario":"playback-interruption","expiredRange":403,"recoveredRange":206,"revokedRange":403}
+✔ concurrent device limit, expired ticket, session expiry, and revocation (173.8723ms)
+✔ watch progress is synchronized and duplicate progress events are ignored (181.1861ms)
+✔ playlists are scoped to their owner (129.084ms)
+✔ signed payment notifications are idempotent and reject bad signatures (10008.2246ms)
+{"scenario":"failed-transcoding","rejected":"MEDIA_REJECTED","retried":1,"replacement":"ready","duplicateJobId":"f955cdbb-a7d9-4d4d-b479-a65e896b0e8b"}
+✔ failed upload and duplicate media jobs are handled by the real queue and processor (8341.5482ms)
+{"event":"error","requestId":"d9127a22-0376-438f-81c5-99b4517c1e5f","code":"STORAGE_UNAVAILABLE","dependencyCode":"STORAGE_UNAVAILABLE"}
+{"scenario":"storage-outage","status":503,"code":"STORAGE_UNAVAILABLE","afterRestore":206}
+✔ storage outage returns a controlled error without leaking the object path (118.2183ms)
+{"scenario":"high-latency","strategy":"popularity-fallback"}
+{"scenario":"high-latency-recovery","strategy":"popularity"}
+✔ high recommendation latency uses popularity fallback and leaves a diagnostic strategy (2082.0171ms)
+{"event":"drill_opened","scenario":"entitlement-mismatch","incidentId":"f6253365-e5b1-4947-b3a2-5c50d560c850","requestId":"1e423272-a386-4051-a347-f6bc61a38294"}
+{"event":"drill_resolved","incidentId":"f6253365-e5b1-4947-b3a2-5c50d560c850","requestId":"15f08812-1641-48e5-9119-f7e8a27235eb"}
+✔ admin can record and resolve a drill; viewers cannot open the dashboard (117.3598ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22883.4699
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------------
+ℹ file               | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------------
+ℹ backend            |        |          |         | 
+ℹ  app.mjs           |  92.31 |    69.77 |   53.85 | 37 61-64 84-85
+ℹ  auth.mjs          |  88.46 |    79.17 |   81.25 | 87-95 99-101
+ℹ  cache.mjs         |  30.00 |    66.67 |   20.00 | 5-9 12-20
+ℹ  catalog.mjs       | 100.00 |    80.00 |   75.00 | 
+ℹ  db.mjs            |  60.00 |    75.00 |   85.71 | 39-66 72-73
+ℹ  errors.mjs        | 100.00 |   100.00 |  100.00 | 
+ℹ  incidents.mjs     | 100.00 |   100.00 |  100.00 | 
+ℹ  insights.mjs      |  68.29 |    90.00 |   85.71 | 26-38
+ℹ  library.mjs       |  84.38 |   100.00 |   63.64 | 44-45 50-51 56-61
+ℹ  media.mjs         | 100.00 |   100.00 |  100.00 | 
+ℹ  playback.mjs      |  97.52 |    90.63 |   93.75 | 90-92
+ℹ  security.mjs      |  94.74 |    88.89 |  100.00 | 30-31
+ℹ  storage.mjs       | 100.00 |    66.67 |  100.00 | 
+ℹ  subscriptions.mjs |  80.90 |    88.24 |   62.50 | 42-47 71 77-86
+ℹ ---------------------------------------------------------------------
+ℹ all files          |  86.80 |    83.87 |   77.60 | 
+ℹ ---------------------------------------------------------------------
+ℹ end of coverage report
+
+> test:e2e
+> playwright test
+
+
+Running 4 tests using 1 worker
+
+(node:35564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\site.spec.ts:20:1 › landing, catalog filtering, responsive navigation, and auth screen validation (1.4s)
+  ok 2 tests\e2e\site.spec.ts:48:1 › viewer watches a protected sample and reaches library and plans (2.4s)
+  ok 3 tests\e2e\site.spec.ts:98:1 › operator screens display live records and Swagger serves its interface (2.2s)
+  ok 4 tests\e2e\site.spec.ts:128:1 › Prometheus can scrape the Express metrics target (650ms)
+
+  4 passed (7.2s)
+{"certificate":"trusted via project-local CA","url":"https://localhost:18443/api/v1/catalog?limit=1","status":200,"titlesOnPage":1}
+{"documentedOperations":46,"assessmentGuides":15,"verifiedScreenshotFiles":11,"evidenceFileCount":25}

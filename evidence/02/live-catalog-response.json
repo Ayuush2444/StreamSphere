@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "requestId": "23f5483a-aa9e-479c-aaff-fa415063b072",
+  "body": {
+    "data": [
+      {
+        "id": "beyond-the-rift",
+        "title": "Beyond the Rift",
+        "description": "When a signal reaches a stranded pilot beyond the edge of charted space, following it may be her only way home.",
+        "genre": "Sci-Fi",
+        "kind": "Movie",
+        "year": 2026,
+        "art": "rift",
+        "published": true,
+        "premium": true,
+        "popularity": 100,
+        "created_at": "2026-12-05T16:09:05.700Z"
+      }
+    ],
+    "meta": {
+      "total": 2,
+      "page": 1,
+      "limit": 1
+    }
+  }
+}

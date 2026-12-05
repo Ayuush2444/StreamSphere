@@ -1,0 +1,13 @@
+> playwright test
+
+
+Running 4 tests using 1 worker
+
+(node:35564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\site.spec.ts:20:1 › landing, catalog filtering, responsive navigation, and auth screen validation (1.4s)
+  ok 2 tests\e2e\site.spec.ts:48:1 › viewer watches a protected sample and reaches library and plans (2.4s)
+  ok 3 tests\e2e\site.spec.ts:98:1 › operator screens display live records and Swagger serves its interface (2.2s)
+  ok 4 tests\e2e\site.spec.ts:128:1 › Prometheus can scrape the Express metrics target (650ms)
+
+  4 passed (7.2s)

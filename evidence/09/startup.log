@@ -1,0 +1,225 @@
+ Image streamsphere-local-processing Building 
+ Image streamsphere-local-api Building 
+ Image streamsphere-local-worker Building 
+ Image streamsphere-local-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.00kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 641B done
+#3 DONE 0.0s
+
+#4 [processing internal] load build definition from Dockerfile
+#4 transferring dockerfile: 351B 0.0s done
+#4 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 395B done
+#2 DONE 0.0s
+
+#5 [worker internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 0.9s
+
+#6 [api internal] load .dockerignore
+#6 transferring context: 130B done
+#6 DONE 0.0s
+
+#7 [processing internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#7 DONE 1.0s
+
+#8 [processing internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [web builder 1/8] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#9 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#9 DONE 0.0s
+
+#10 [api internal] load build context
+#10 transferring context: 279.99kB 0.0s done
+#10 DONE 0.0s
+
+#11 [processing internal] load build context
+#11 transferring context: 64B done
+#11 DONE 0.0s
+
+#12 [processing 1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#12 resolve docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 0.0s done
+#12 DONE 0.0s
+
+#13 [web internal] load build context
+#13 transferring context: 1.49kB done
+#13 DONE 0.0s
+
+#14 [worker 5/9] COPY frontend/package.json frontend/
+#14 CACHED
+
+#15 [worker 4/9] COPY backend/package.json backend/
+#15 CACHED
+
+#16 [worker 3/9] COPY package*.json ./
+#16 CACHED
+
+#17 [worker 6/9] RUN npm ci --omit=dev --workspace @streamsphere/api --include-workspace-root=false
+#17 CACHED
+
+#18 [processing 5/6] RUN pip install --no-cache-dir -r requirements.txt
+#18 CACHED
+
+#19 [processing 2/6] WORKDIR /app
+#19 CACHED
+
+#20 [processing 4/6] COPY requirements.txt .
+#20 CACHED
+
+#21 [processing 3/6] RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+#21 CACHED
+
+#22 [web builder 3/8] COPY package*.json ./
+#22 CACHED
+
+#23 [web builder 2/8] WORKDIR /app
+#23 CACHED
+
+#24 [web builder 5/8] COPY backend/package.json backend/
+#24 CACHED
+
+#25 [web builder 6/8] RUN npm ci --workspace @streamsphere/web --include-workspace-root=false
+#25 CACHED
+
+#26 [web builder 8/8] RUN npm run build --workspace @streamsphere/web
+#26 CACHED
+
+#27 [web builder 4/8] COPY frontend/package.json frontend/
+#27 CACHED
+
+#28 [web builder 7/8] COPY frontend/ frontend/
+#28 CACHED
+
+#29 [web stage-1 3/3] COPY --from=builder --chown=node:node /app /app
+#29 CACHED
+
+#30 [processing 6/6] COPY app.py .
+#30 CACHED
+
+#31 [web] exporting to image
+#31 exporting layers
+#31 ...
+
+#32 [worker 7/9] COPY backend/ backend/
+#32 DONE 0.0s
+
+#31 [web] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:c862e783e091bd8e3dcd756121c8506abb6a3d36c8963c90738e59b73beff6f4 done
+#31 exporting config sha256:be23328ea851dbf4ff4fcac65319d5dcf6a60a54318472c45512da3252578857 done
+#31 exporting attestation manifest sha256:de9d2bb7a00f6768daebaf1d2af7ab7ba409b99d244de761d2344e877e9eefa4 0.0s done
+#31 exporting manifest list sha256:35ad64a2ea84c5343d985bb6f92aa02ec5f7a7ecbe88c724e2e1b46934257ecd
+#31 exporting manifest list sha256:35ad64a2ea84c5343d985bb6f92aa02ec5f7a7ecbe88c724e2e1b46934257ecd 0.0s done
+#31 naming to docker.io/library/streamsphere-local-web:latest done
+#31 unpacking to docker.io/library/streamsphere-local-web:latest done
+#31 DONE 0.1s
+
+#33 [worker 8/9] COPY database/ database/
+#33 DONE 0.1s
+
+#34 [processing] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:3b58a0f0e0c60f01aa5b2591995203fe55da7599812d151f4506dd6122ec1c74 done
+#34 exporting config sha256:3389602925923c10a8d97474709062fb154eabad7632eace4511adc9e9a0fa72 done
+#34 exporting attestation manifest sha256:78b1ad8e06ea2a8eb16f9a07cc02b4b1c519a8f3097221a5ed97c390ecbf7dfb 0.0s done
+#34 exporting manifest list sha256:13a6c432c00c56c48156e0bb596d1cc77aada55db94974c09ba7520fa993a26a 0.0s done
+#34 naming to docker.io/library/streamsphere-local-processing:latest done
+#34 unpacking to docker.io/library/streamsphere-local-processing:latest done
+#34 DONE 0.2s
+
+#35 [worker 9/9] COPY documentation/openapi.json documentation/
+#35 DONE 0.0s
+
+#36 [api] exporting to image
+#36 ...
+
+#37 [web] resolving provenance for metadata file
+#37 DONE 0.0s
+
+#38 [processing] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#36 [api] exporting to image
+#36 exporting layers 0.2s done
+#36 exporting manifest sha256:84f971051f3a795496456348dc6677ed643e608a1d5e5c10c30883ea4ed9d11f 0.0s done
+#36 exporting config sha256:cc1bba9a9b06bc2c2026b50e754ca771f25757dc4ec39d553ba7e84930f30a81 0.0s done
+#36 exporting attestation manifest sha256:a01c12bbda8545ff9f6fb8b55e711d6cad11aa25280f4460067a5e62682014da 0.0s done
+#36 exporting manifest list sha256:09181c84ed747587ba3351c4c374f398ad529a1e83e3201b9f85deb21bcd2797 0.0s done
+#36 naming to docker.io/library/streamsphere-local-api:latest
+#36 naming to docker.io/library/streamsphere-local-api:latest done
+#36 unpacking to docker.io/library/streamsphere-local-api:latest 0.1s done
+#36 DONE 0.4s
+
+#39 [worker] exporting to image
+#39 exporting layers 0.2s done
+#39 exporting manifest sha256:64c77778cdd8e9f507454386a3fae59b8083ffcd5096dddd67b7340e06ba40a8 0.0s done
+#39 exporting config sha256:817ea63f29dcc2c0e76268b94d56defddda7054e296618423668172fb7462b83 0.0s done
+#39 exporting attestation manifest sha256:6849ffa524264bf5c26bede7acc16ffb8d8f0bdb9186d38fcb354f3605e33fec 0.0s done
+#39 exporting manifest list sha256:b9e4a101f0aae74b7566fa09ce19efb22d501c617006c6e62a964273d56c6807 0.0s done
+#39 naming to docker.io/library/streamsphere-local-worker:latest done
+#39 unpacking to docker.io/library/streamsphere-local-worker:latest 0.1s done
+#39 DONE 0.4s
+
+#40 [api] resolving provenance for metadata file
+#40 DONE 0.0s
+
+#41 [worker] resolving provenance for metadata file
+#41 DONE 0.0s
+ Image streamsphere-local-processing Built 
+ Image streamsphere-local-api Built 
+ Image streamsphere-local-web Built 
+ Image streamsphere-local-worker Built 
+ Container streamsphere-local-web-1 Running 
+ Container streamsphere-local-proxy-1 Running 
+ Container streamsphere-local-prometheus-1 Running 
+ Container streamsphere-local-postgres-1 Running 
+ Container streamsphere-local-redis-1 Running 
+ Container streamsphere-local-processing-1 Running 
+ Container streamsphere-local-api-1 Recreate 
+ Container streamsphere-local-api-1 Recreated 
+ Container streamsphere-local-worker-1 Recreate 
+ Container streamsphere-local-worker-1 Recreated 
+ Container streamsphere-local-processing-1 Waiting 
+ Container streamsphere-local-postgres-1 Waiting 
+ Container streamsphere-local-redis-1 Waiting 
+ Container streamsphere-local-processing-1 Healthy 
+ Container streamsphere-local-postgres-1 Healthy 
+ Container streamsphere-local-api-1 Starting 
+ Container streamsphere-local-redis-1 Healthy 
+ Container streamsphere-local-api-1 Started 
+ Container streamsphere-local-api-1 Waiting 
+ Container streamsphere-local-api-1 Healthy 
+ Container streamsphere-local-worker-1 Starting 
+ Container streamsphere-local-web-1 Waiting 
+ Container streamsphere-local-web-1 Healthy 
+ Container streamsphere-local-worker-1 Started 
+ Container streamsphere-local-postgres-1 Waiting 
+ Container streamsphere-local-redis-1 Waiting 
+ Container streamsphere-local-processing-1 Waiting 
+ Container streamsphere-local-api-1 Waiting 
+ Container streamsphere-local-worker-1 Waiting 
+ Container streamsphere-local-web-1 Waiting 
+ Container streamsphere-local-proxy-1 Waiting 
+ Container streamsphere-local-prometheus-1 Waiting 
+ Container streamsphere-local-worker-1 Healthy 
+ Container streamsphere-local-proxy-1 Healthy 
+ Container streamsphere-local-redis-1 Healthy 
+ Container streamsphere-local-web-1 Healthy 
+ Container streamsphere-local-postgres-1 Healthy 
+ Container streamsphere-local-processing-1 Healthy 
+ Container streamsphere-local-prometheus-1 Healthy 
+ Container streamsphere-local-api-1 Healthy 
+Website: https://localhost:18443
+Swagger: https://localhost:18443/api/docs/
+Monitoring: http://127.0.0.1:9094
+Development CA: config/runtime/caddy-data/caddy/pki/authorities/local/root.crt

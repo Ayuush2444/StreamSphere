@@ -28,6 +28,12 @@ export function subscriptionRoutes(auth,permit,secret) {
   router.get('/plans',async(req,res) => res.json({data:(await query('SELECT * FROM plans ORDER BY cents')).rows}));
   router.get('/subscription',auth,async(req,res) =>
     res.json({data:(await query('SELECT plan_id,status,expires_at FROM subscriptions WHERE user_id=$1',[req.user.id])).rows[0] ?? null}));
+  router.get('/entitlements',auth,async(req,res)=>{
+    const {rows:[row]}=await query(`SELECT s.plan_id,s.expires_at,p.device_limit,
+      ARRAY(SELECT e.capability FROM entitlements e WHERE e.plan_id=s.plan_id ORDER BY e.capability) capabilities
+      FROM subscriptions s JOIN plans p ON p.id=s.plan_id WHERE s.user_id=$1 AND s.status='active' AND s.expires_at>now()`,[req.user.id]);
+    res.json({data:row??{plan_id:null,expires_at:null,device_limit:1,capabilities:[]}});
+  });
   router.post('/subscription',auth,async(req,res) => {
     const input = event.parse({...req.body,id:req.get('Idempotency-Key'),userId:req.user.id});
     res.json({data:{result:await transaction(q=>payment(q,input))}});
@@ -64,6 +70,9 @@ export function subscriptionRoutes(auth,permit,secret) {
   router.get('/admin/users',auth,permit('users:write'),async(req,res) =>
     res.json({data:(await query(`SELECT u.id,email,name,ARRAY(SELECT role FROM user_roles WHERE user_id=u.id ORDER BY role) roles
        FROM users u ORDER BY email LIMIT 100`)).rows}));
+  router.get('/admin/roles',auth,permit('users:write'),async(req,res)=>
+    res.json({data:(await query(`SELECT r.key,ARRAY(SELECT permission FROM role_permissions rp
+      WHERE rp.role=r.key ORDER BY permission) permissions FROM roles r ORDER BY r.key`)).rows}));
   router.put('/admin/users/:id/role',auth,permit('users:write'),async(req,res) => {
     const id = z.uuid().parse(req.params.id);
     const {role} = z.object({role:z.enum(['viewer','editor','media','support','admin'])}).parse(req.body);

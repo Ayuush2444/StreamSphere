@@ -2,7 +2,7 @@ import { after,before,test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { copyFile,readFile,unlink } from 'node:fs/promises';
 import request from 'supertest';
 import { createApp } from '../backend/app.mjs';
 import { initialize,pool,query } from '../backend/db.mjs';
@@ -76,6 +76,7 @@ async function waitJob(agent,id,status) {
 test('catalog pagination, validation, hidden content, and server-side role permissions',async()=>{
   const viewer=await account();
   const editor=await account('editor');
+  const admin=await account('admin');
   const id=await makeTitle(false,false);
   await request(app).get(api+'/catalog?limit=0').expect(400);
   const response=await request(app).get(api+'/catalog?genre=Sci-Fi&limit=1').expect(200);
@@ -84,6 +85,9 @@ test('catalog pagination, validation, hidden content, and server-side role permi
   await request(app).get(api+'/catalog/'+id).expect(404);
   await request(app).get(api+'/admin/catalog').expect(401);
   await viewer.agent.get(api+'/admin/catalog').expect(403);
+  await viewer.agent.get(api+'/admin/roles').expect(403);
+  const roles=await admin.agent.get(api+'/admin/roles').expect(200);
+  assert.ok(roles.body.data.find(value=>value.key==='media').permissions.includes('media:write'));
   await editor.agent.get(api+'/admin/catalog').expect(200);
   await editor.agent.put(api+'/admin/catalog/'+id).send({title:'A public test title',description:'Synthetic',
     genre:'Sci-Fi',kind:'Movie',year:2026,art:'rift',published:true,premium:true}).expect(200);
@@ -104,7 +108,9 @@ test('capstone: an expired subscriber cannot redeem a prior ticket or read a pri
   const {agent,id}=await account();
   const support=await account('support');
   await play(agent).expect(403);
+  assert.deepEqual((await agent.get(api+'/entitlements').expect(200)).body.data.capabilities,[]);
   await subscribe(agent,'studio');
+  assert.deepEqual((await agent.get(api+'/entitlements').expect(200)).body.data.capabilities,['premium']);
   const earlier=(await play(agent).expect(201)).body.data;
   const stream=(await redeem(agent,earlier.ticket)).body.data.streamPath;
   const range=await agent.get(stream).set('Range','bytes=0-63').expect(206);
@@ -114,12 +120,17 @@ test('capstone: an expired subscriber cannot redeem a prior ticket or read a pri
   const unused=(await play(agent).expect(201)).body.data.ticket;
   await agent.get(stream).set('Range','bytes=0-63').expect(206);
   await support.agent.patch(api+'/support/subscriptions/'+id).send({status:'expired'}).expect(204);
+  assert.deepEqual((await agent.get(api+'/entitlements').expect(200)).body.data.capabilities,[]);
   const failed=await redeem(agent,unused,403);
   assert.equal(failed.body.error.code,'ENTITLEMENT_REQUIRED');
   const deniedStream=await agent.get(stream).set('Range','bytes=0-63').expect(403);
   assert.equal(deniedStream.body.error.code,'ENTITLEMENT_REQUIRED');
   await play(agent).expect(403);
-  console.log(JSON.stringify({scenario:'entitlement-mismatch',activeRange:206,afterExpiry:403,ticketAfterExpiry:403}));
+  await subscribe(agent);
+  const renewed=(await play(agent).expect(201)).body.data;
+  const recovered=(await redeem(agent,renewed.ticket)).body.data.streamPath;
+  await agent.get(recovered).set('Range','bytes=0-63').expect(206);
+  console.log(JSON.stringify({scenario:'entitlement-mismatch',activeRange:206,afterExpiry:403,ticketAfterExpiry:403,afterRenewal:206}));
 });
 
 test('concurrent device limit, expired ticket, session expiry, and revocation',async()=>{
@@ -226,7 +237,12 @@ test('storage outage returns a controlled error without leaking the object path'
   const unavailable=await agent.get(streamPath).set('Range','bytes=0-20').expect(503);
   assert.equal(unavailable.body.error.code,'STORAGE_UNAVAILABLE');
   assert.ok(!JSON.stringify(unavailable.body).includes(id+'.mp4'));
-  console.log(JSON.stringify({scenario:'storage-outage',status:503,code:'STORAGE_UNAVAILABLE'}));
+  const restored=new URL('../media-storage/'+id+'.mp4',import.meta.url);
+  try {
+    await copyFile(demo,restored);
+    await agent.get(streamPath).set('Range','bytes=0-20').expect(206);
+  } finally {await unlink(restored).catch(error=>{if(error.code!=='ENOENT')throw error;});}
+  console.log(JSON.stringify({scenario:'storage-outage',status:503,code:'STORAGE_UNAVAILABLE',afterRestore:206}));
 });
 test('high recommendation latency uses popularity fallback and leaves a diagnostic strategy',async()=>{
   const {agent}=await account();
@@ -240,6 +256,11 @@ test('high recommendation latency uses popularity fallback and leaves a diagnost
     assert.ok(response.body.data.some(item=>item.id===title));
     console.log(JSON.stringify({scenario:'high-latency',strategy:response.body.meta.strategy}));
   } finally {process.env.PROCESSING_URL=original;slow.closeAllConnections();await new Promise(resolve=>slow.close(resolve));}
+  if(original) {
+    const recovered=await agent.get(api+'/recommendations').expect(200);
+    assert.equal(recovered.body.meta.strategy,'popularity');
+    console.log(JSON.stringify({scenario:'high-latency-recovery',strategy:recovered.body.meta.strategy}));
+  }
 });
 test('admin can record and resolve a drill; viewers cannot open the dashboard',async()=>{
   const admin=await account('admin');

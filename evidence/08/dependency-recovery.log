@@ -1,0 +1,16 @@
+ Container streamsphere-local-redis-1 Stopping 
+ Container streamsphere-local-redis-1 Stopped 
+{"check":"redis-outage","categories":200,"upload":202,"persistedState":"queued","reusedFixture":false}
+ Container streamsphere-local-redis-1 Starting 
+ Container streamsphere-local-redis-1 Started 
+ Container streamsphere-local-redis-1 Waiting 
+ Container streamsphere-local-redis-1 Healthy 
+{"check":"redis-recovery","job":"d87e6efb-2350-4489-b4d8-a78fb08a5ae8","status":"ready"}
+ Container streamsphere-local-postgres-1 Stopping 
+ Container streamsphere-local-postgres-1 Stopped 
+{"check":"database-outage","catalog":503}
+ Container streamsphere-local-postgres-1 Starting 
+ Container streamsphere-local-postgres-1 Started 
+ Container streamsphere-local-postgres-1 Waiting 
+ Container streamsphere-local-postgres-1 Healthy 
+{"check":"database-recovery","catalog":200}

@@ -1,6 +1,27 @@
 name: StreamSphere quality gates
 on: workflow_dispatch
 jobs:
+  frontend-and-core:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run test:core && npm run test --workspace @streamsphere/web
+      - run: npm run build --workspace @streamsphere/web
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r processing-service/requirements.txt
+      - run: pytest -s processing-service --cov=app --cov-report=term-missing
   browser-api-media:
     runs-on: ubuntu-latest
     env:
@@ -11,12 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
       - run: npm ci
-      - run: npm run test:core && npm run test --workspace @streamsphere/web
-      - run: pip install -r processing-service/requirements.txt && pytest processing-service
       - run: |
           echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
           echo "APP_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
@@ -36,4 +52,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: npm audit --audit-level=high
+      - run: pip install pip-audit && pip-audit -r processing-service/requirements.txt

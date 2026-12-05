@@ -1,0 +1,7 @@
+ streamsphere-local-postgres-1 Copying D:\Ayush\Assessment 14\StreamSphere\reports\runtime\streamsphere-20261205-214323.dump to streamsphere-local-postgres-1:/tmp/restore_f2b066d4846e4dd4bfea6038b90ebc62.dump
+ streamsphere-local-postgres-1 Copied D:\Ayush\Assessment 14\StreamSphere\reports\runtime\streamsphere-20261205-214323.dump to streamsphere-local-postgres-1:/tmp/restore_f2b066d4846e4dd4bfea6038b90ebc62.dump
+ titles | schema_version 
+--------+----------------
+      8 |              2
+(1 row)
+

@@ -46,6 +46,6 @@ Register a fresh viewer to demonstrate sandbox checkout from an unsubscribed acc
 
 `./scripts/resilience.ps1` briefly stops this project's Redis and PostgreSQL services and brings each back. Run it on the local demo while nobody is using it. `./build.ps1` performs a host Next.js build followed by container builds.
 
-Generated SQLite-free state lives in `config/runtime`, `media-storage`, `logs`, and `reports/runtime`. Setup keeps npm, pip, and Playwright data in `.tools` and Python packages in `.venv`. Docker maintains its own image cache through the installed engine.
+Generated database state, media, and local reports live in `config/runtime`, `media-storage`, `logs`, and `reports/runtime`. Setup keeps npm, pip, and Playwright data in `.tools` and Python packages in `.venv`. Docker maintains its own image cache through the installed engine.
 
 See [completion status](PROJECT_COMPLETION_REPORT.md), [review walkthrough](FINAL_DEMONSTRATION_GUIDE.md), [evidence](EVIDENCE_INDEX.md), and the [requirements matrix](documentation/TRACEABILITY.md).

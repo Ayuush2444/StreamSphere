@@ -1,0 +1,3 @@
+Commit on a feature or fix branch, review it, and fast-forward main.
+Hook exit: 1
+Feature branch hook exit: 0

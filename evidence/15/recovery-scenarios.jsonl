@@ -1,0 +1,6 @@
+{"scenario":"entitlement-mismatch","activeRange":206,"afterExpiry":403,"ticketAfterExpiry":403,"afterRenewal":206}
+{"scenario":"playback-interruption","expiredRange":403,"recoveredRange":206,"revokedRange":403}
+{"scenario":"failed-transcoding","rejected":"MEDIA_REJECTED","retried":1,"replacement":"ready","duplicateJobId":"f955cdbb-a7d9-4d4d-b479-a65e896b0e8b"}
+{"scenario":"storage-outage","status":503,"code":"STORAGE_UNAVAILABLE","afterRestore":206}
+{"scenario":"high-latency","strategy":"popularity-fallback"}
+{"scenario":"high-latency-recovery","strategy":"popularity"}
